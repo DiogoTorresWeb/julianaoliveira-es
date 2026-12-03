@@ -1,0 +1,109 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Página no encontrada · Juliana Oliveira</title><style>
+@font-face{font-family:"DM Serif Display";font-weight:400;font-display:swap;src:url(/fonts/dm-serif-display-400.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400 800;font-display:swap;src:url(/fonts/plus-jakarta-sans.woff2) format("woff2")}
+:root{--ouro:#D9B77E;--ouro-e:#B8925A;--rosa:#E7B4C4;--tinta:#F3EBE1;--tinta-2:#CBC4BB;--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;overflow-x:hidden;color:var(--tinta);text-align:center;font:400 1.05rem/1.5 "Plus Jakarta Sans",system-ui,sans-serif;
+background:radial-gradient(60% 45% at 50% 18%,rgba(231,180,196,.20),transparent 70%),radial-gradient(70% 50% at 20% 95%,rgba(120,60,140,.32),transparent 70%),linear-gradient(170deg,#3a1a33,#1d0f1a 70%)}
+:focus-visible{outline:3px solid #A57BB4;outline-offset:3px}
+main{position:relative;padding:24px 22px 40px;width:100%;max-width:31em}
+/* o mechón: atravessa a tela de ponta a ponta; o mouse o faz balançar (no celular a rolagem vertical tem prioridade: lá o gesto é o toque que corta) */
+.mechon{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:120px;touch-action:pan-y}
+.mechon svg.f{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mechon .linha{fill:none;stroke:var(--rosa);stroke-width:2.2;stroke-linecap:round}
+.mechon .alvo{fill:none;stroke:transparent;stroke-width:44;pointer-events:stroke;cursor:pointer}
+.mechon .meia{fill:none;stroke:var(--rosa);stroke-width:2.2;stroke-linecap:round}
+.tesoura{position:absolute;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;overflow:visible;pointer-events:none}
+.tesoura g{fill:none;stroke:var(--ouro);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.lamina-a,.lamina-b{transform-origin:50px 50px;transition:rotate .13s var(--eio)}
+.lamina-a{rotate:-16deg}.lamina-b{rotate:16deg}
+.fecha .lamina-a{rotate:2deg}.fecha .lamina-b{rotate:-2deg}
+.dica{position:absolute;left:0;right:0;bottom:2px;margin:0;font-size:.78rem;letter-spacing:.04em;color:rgba(243,235,225,.55);transition:opacity .4s}
+.n{margin:0;font:400 clamp(5rem,25vw,8rem)/.95 "DM Serif Display",Georgia,serif;background:linear-gradient(180deg,#F4DDA9,var(--ouro-e));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{margin:6px 0 10px;font:400 clamp(1.7rem,6.4vw,2.2rem)/1.15 "DM Serif Display",Georgia,serif;text-wrap:balance}
+.txt{margin:0 auto 26px;max-width:24em;color:rgba(243,235,225,.88);text-wrap:pretty}
+.bots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;transition:scale .16s var(--eo),background-color .2s}
+.b:active{scale:.97}
+.b svg{width:20px;height:20px;flex:none}
+.b1{background:linear-gradient(180deg,#E8C98F,var(--ouro-e));color:#2a1426;box-shadow:0 10px 26px -12px rgba(217,183,126,.7)}
+.b1 svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s var(--eo)}
+.b2{border:1.5px solid rgba(231,180,196,.7);color:#F3DDE4}
+.b2 svg{fill:currentColor}
+@media (hover:hover) and (pointer:fine){.b1:hover svg{translate:-3px 0}.b2:hover{background:rgba(231,180,196,.08)}}
+.est{display:flex;align-items:center;justify-content:center;gap:8px;min-height:1.5em;margin:12px 0 0;font-size:.85rem;color:var(--tinta-2)}
+.est i{width:7px;height:7px;border-radius:50%;background:var(--ouro)}
+.est[data-e=cerrado] i{background:none;box-shadow:inset 0 0 0 1.5px var(--tinta-2)}
+.est:empty{visibility:hidden}
+.atajos{margin:30px auto 0;padding:18px 0 0;border-top:1px solid rgba(217,183,126,.28);max-width:24em}
+.atajos p{margin:0 0 4px;font-size:.74rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--tinta-2)}
+.atajos nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px}
+.atajos a{min-height:48px;display:inline-flex;align-items:center;color:var(--tinta);text-decoration:underline;text-decoration-color:rgba(217,183,126,.55);text-underline-offset:5px;transition:text-decoration-color .2s}
+.atajos a:hover{text-decoration-color:var(--ouro)}
+@media (prefers-reduced-motion:no-preference){
+ .n,h1,.txt,.bots,.est,.atajos{animation:entra .6s var(--eo) both}
+ .n{animation-delay:.05s}h1{animation-delay:.12s}.txt{animation-delay:.18s}.bots{animation-delay:.24s}.est,.atajos{animation-delay:.3s}
+}
+@keyframes entra{from{opacity:0;translate:0 10px}}
+@media (prefers-reduced-motion:reduce){.dica{display:none}}
+</style></head><body>
+<main>
+<div class="mechon" aria-hidden="true">
+<svg class="f"><path class="linha"/><path class="alvo"/><g class="caida"></g></svg>
+<svg class="tesoura" viewBox="0 0 100 100"><g class="lamina-a"><circle cx="28" cy="82" r="10"/><path d="M34 74 50 50 90 8"/></g><g class="lamina-b"><circle cx="72" cy="82" r="10"/><path d="M66 74 50 50 10 8"/></g></svg>
+<p class="dica">Toca el mechón</p>
+</div>
+<p class="n" aria-hidden="true">404</p>
+<h1>Ups, este mechón se nos escapó</h1>
+<p class="txt">La página que buscas no existe, pero tu próxima cita sí.</p>
+<div class="bots"><a class="b b1" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M10.5 6.5 5 12l5.5 5.5"/></svg>Volver al inicio</a>
+<a class="b b2" href="https://wa.me/5512974063847?text=Hola%20Juliana%2C%20vi%20tu%20web%20y%20quiero%20pedir%20cita." rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.83 9.83 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42Z"/></svg>Pedir cita por WhatsApp</a></div>
+<p class="est"></p>
+<div class="atajos"><p>O ve directa a</p><nav aria-label="Atajos"><a href="/#servicios">Servicios y precios</a><a href="/#donde">Cómo llegar</a><a href="/#t-faq">Preguntas</a></nav></div>
+</main>
+<script src="/horario.js"></script>
+<script>(function(){var p=document.querySelector('.est');if(!window.Horario)return;
+function pinta(){var e=Horario.estado(Horario.ahora()),s=Horario.texto(e);if(p.dataset.s===s)return;p.dataset.s=s;p.dataset.e=e.abierto?'abierto':'cerrado';p.innerHTML=s?'<i></i>'+s:''}pinta();setInterval(pinta,30000)})();</script>
+<script>
+/* mechón com física de corda (equação de onda discreta, ~60 linhas, sem biblioteca).
+   O laço de animação só roda enquanto a corda tem energia: parada, não gasta bateria. */
+(function(){
+var M=document.querySelector('.mechon'),svg=M.querySelector('svg.f'),L=M.querySelector('.linha'),A=M.querySelector('.alvo'),G=M.querySelector('.caida'),T=M.querySelector('.tesoura'),dica=M.querySelector('.dica');
+var red=matchMedia('(prefers-reduced-motion: reduce)').matches,N=48,y=[],v=[],W=0,Y0=60,raf=0,cortando=false,px=null,py=null;
+for(var i=0;i<N;i++){y[i]=0;v[i]=0}
+function base(i){return Y0+Math.sin(i/(N-1)*Math.PI*3)*5} // ondulado leve, como fio de cabelo
+function X(i){return i/(N-1)*W}
+function d(){var s='M0 '+(base(0)+y[0]).toFixed(1);for(var i=1;i<N;i++){var xm=(X(i-1)+X(i))/2,ym=(base(i-1)+y[i-1]+base(i)+y[i])/2;s+=' Q'+X(i-1).toFixed(1)+' '+(base(i-1)+y[i-1]).toFixed(1)+' '+xm.toFixed(1)+' '+ym.toFixed(1)}return s+' L'+W+' '+(base(N-1)+y[N-1]).toFixed(1)}
+function desenha(){var s=d();L.setAttribute('d',s);A.setAttribute('d',s)}
+function repousa(){T.style.transform='translate('+(W-36)+'px,'+(Y0-30)+'px) rotate(-90deg)'}
+function mede(){W=M.clientWidth;svg.setAttribute('viewBox','0 0 '+W+' 120');desenha();if(!cortando)repousa()}
+function passo(){raf=0;var e=0;
+ for(var k=0;k<2;k++){for(var i=1;i<N-1;i++){v[i]+=.42*(y[i-1]+y[i+1]-2*y[i])-.045*v[i]}for(i=1;i<N-1;i++){y[i]+=v[i];e+=Math.abs(v[i])+Math.abs(y[i])*.02}}
+ desenha();if(e>.6)raf=requestAnimationFrame(passo);else{for(i=0;i<N;i++){y[i]=0;v[i]=0}desenha()}}
+function liga(){if(!raf)raf=requestAnimationFrame(passo)}
+mede();addEventListener('resize',mede);
+if(red)return; // reduzir movimento: o mechón fica parado, sem toque de corte
+M.addEventListener('pointermove',function(ev){var r=M.getBoundingClientRect(),x=ev.clientX-r.left,yy=ev.clientY-r.top;
+ if(px!==null&&!cortando){var i=Math.round(x/W*(N-1));if(i>0&&i<N-1&&Math.abs(yy-(base(i)+y[i]))<26){var dv=Math.max(-6,Math.min(6,(yy-py)*.5));v[i]+=dv;if(v[i-1]!==undefined)v[i-1]+=dv*.5;v[i+1]+=dv*.5;liga()}}
+ px=x;py=yy});
+M.addEventListener('pointerleave',function(){px=py=null});
+A.addEventListener('click',function(ev){if(cortando)return;cortando=true;var r=M.getBoundingClientRect(),x=Math.max(30,Math.min(W-30,ev.clientX-r.left)),i=Math.round(x/W*(N-1)),cy=base(i)+y[i];
+ dica.style.opacity=0;
+ T.style.transition='transform .26s cubic-bezier(.23,1,.32,1)';T.style.transform='translate('+(x-29)+'px,'+(cy-17)+'px) rotate(0deg)';
+ setTimeout(function(){T.classList.add('fecha');setTimeout(function(){T.classList.remove('fecha');corta(x)},140)},260)});
+function corta(x){var s=d(),ns='http://www.w3.org/2000/svg';L.style.opacity=0;A.style.pointerEvents='none';
+ [[0,x,0,'-'],[x,W,0,'']].forEach(function(p,k){var g=document.createElementNS(ns,'g'),cp=document.createElementNS(ns,'clipPath'),rc=document.createElementNS(ns,'rect'),pa=document.createElementNS(ns,'path'),id='c'+k+Date.now();
+  cp.id=id;rc.setAttribute('x',p[0]);rc.setAttribute('y',-200);rc.setAttribute('width',p[1]-p[0]);rc.setAttribute('height',520);cp.appendChild(rc);
+  pa.setAttribute('d',s);pa.setAttribute('class','meia');pa.setAttribute('clip-path','url(#'+id+')');g.appendChild(cp);g.appendChild(pa);G.appendChild(g);
+  g.style.transformBox='view-box';g.style.transformOrigin=(k?W:0)+'px '+Y0+'px';
+  // as metades caem presas na ponta (gravidade = ease-in), e somem
+  g.animate([{transform:'rotate(0)',opacity:1},{transform:'rotate('+p[3]+'24deg)',opacity:0}],{duration:900,easing:'cubic-bezier(.55,0,1,.45)',fill:'forwards'}).onfinish=function(){g.remove()}});
+ setTimeout(function(){for(var i=0;i<N;i++){y[i]=0;v[i]=0}desenha();
+  // o fio volta a crescer das duas pontas
+  L.style.opacity=1;L.animate([{strokeDasharray:'0 '+W*1.2,strokeDashoffset:-W*.6},{strokeDasharray:W*1.2+' 0',strokeDashoffset:0}],{duration:700,easing:'cubic-bezier(.23,1,.32,1)'});
+  T.style.transition='transform .5s cubic-bezier(.23,1,.32,1)';repousa();
+  setTimeout(function(){A.style.pointerEvents='';cortando=false},700)},1000)}
+})();
+</script>
+</body></html>
