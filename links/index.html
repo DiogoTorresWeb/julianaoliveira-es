@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2E1426">
+<title>Juliana Oliveira · Peluquera en Alicante</title>
+<link rel="preload" href="AlexBrush-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Alex Brush";src:url(AlexBrush-Regular.ttf);font-display:swap}
+@font-face{font-family:Gloock;src:url(gloock-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--ameixa:#2E1426;--noite:#211219;--creme:#EFE6D8;--ouro:#D9B77E;--suave:#CDBFB4;
+  --linha:rgba(217,183,126,.28);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--noite)}
+body{min-height:100svh;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--creme);
+  background:radial-gradient(110% 60% at 50% 0%,#4A2340 0%,var(--ameixa) 52%,var(--noite) 100%);
+  display:grid;justify-items:center;padding:clamp(32px,8vw,64px) 22px calc(36px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased}
+/* grão de papel: ruído estático, não anima */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;width:100%;max-width:400px;display:grid;text-align:center}
+
+/* entrada escalonada: uma vez só, só opacity + transform */
+/* backwards (não both): ao terminar, a animação solta o transform e o :active volta a funcionar */
+.in{animation:subir 560ms var(--ease) backwards;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes subir{from{opacity:0;transform:translateY(12px)}}
+
+.av{width:112px;height:112px;margin:0 auto;border-radius:50%;padding:2px;
+  background:conic-gradient(from 200deg,var(--ouro),#8d6a3b 30%,#F3DDB0 55%,#8d6a3b 75%,var(--ouro))}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:4px solid var(--ameixa)}
+
+h1{font:400 clamp(46px,13.2vw,60px)/1 "Alex Brush",cursive;color:var(--creme);margin-top:14px;letter-spacing:.005em}
+
+/* fio dourado que se abre a partir do losango, como um corte limpo */
+.fio{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 12px}
+.fio i{display:block;height:1px;width:64px;animation:abrir 600ms var(--ease) 320ms both}
+.fio i:first-child{background:linear-gradient(90deg,transparent,var(--ouro));transform-origin:right}
+.fio i:last-child{background:linear-gradient(90deg,var(--ouro),transparent);transform-origin:left}
+.fio b{width:7px;height:7px;background:var(--ouro);transform:rotate(45deg);animation:losango 420ms var(--ease) 220ms both}
+@keyframes abrir{from{transform:scaleX(0)}}
+@keyframes losango{from{opacity:0;transform:rotate(45deg) scale(0)}}
+
+.sub{font-size:11px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--ouro);padding-left:.32em}
+.frase{font:400 21px/1.3 Gloock,serif;color:var(--creme);margin:22px auto 28px;max-width:16em;text-wrap:balance}
+
+/* botão principal: dominante, elevado, um reflexo de espelho uma vez */
+a{-webkit-tap-highlight-color:transparent}
+.main{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;
+  color:var(--ameixa);background:linear-gradient(180deg,#EACD9A,var(--ouro) 60%,#CFA96B);border-radius:16px;padding:20px 20px 20px 18px;
+  box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 18px 34px -16px rgba(217,183,126,.6),0 2px 6px rgba(0,0,0,.25);
+  transition:transform 180ms var(--ease),box-shadow 180ms var(--ease)}
+.main::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,250,240,.55) 50%,transparent 70%);
+  transform:translateX(-110%);animation:reflexo 600ms cubic-bezier(.45,0,.2,1) 1150ms both}
+@keyframes reflexo{to{transform:translateX(110%)}}
+.main .ic{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ameixa);display:grid;place-items:center}
+.main .ic svg{width:20px;height:20px;fill:var(--ouro)}
+.main .t{flex:1;font-weight:700;font-size:17px;line-height:1.25}
+.main small{display:block;font-weight:500;font-size:12.5px;color:#4F3328;margin-top:3px}
+.main .seta{flex:none;width:18px;height:18px;stroke:var(--ameixa);fill:none;stroke-width:1.8;transition:transform 180ms var(--ease)}
+.main:hover .seta{transform:translateX(3px)}
+.main:active{transform:scale(.97);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 8px 18px -12px rgba(217,183,126,.6),0 1px 3px rgba(0,0,0,.25)}
+
+/* links secundários: lista editorial com fios finos, não competem com o botão */
+.lista{list-style:none;padding:0;margin-top:26px;border-top:1px solid var(--linha)}
+.lista li{border-bottom:1px solid var(--linha)}
+.lista a{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 4px 12px 6px;text-align:left;text-decoration:none;color:var(--creme);
+  border-radius:4px;transition:background-color 180ms var(--ease)}
+.lista .t{flex:1;font-weight:500;font-size:15.5px}
+.lista small{display:block;font-weight:400;font-size:12.5px;color:var(--suave);margin-top:3px}
+.lista svg{flex:none;width:16px;height:16px;stroke:var(--ouro);fill:none;stroke-width:1.6;transition:transform 180ms var(--ease)}
+.lista a:hover{background-color:rgba(217,183,126,.06)}
+.lista a:hover svg{transform:translateX(3px)}
+.lista a:active{background-color:rgba(217,183,126,.1)}
+
+a:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+.main:focus-visible{outline-color:var(--creme)}
+
+.rodape{margin-top:34px;font-size:12.5px;line-height:1.7;color:var(--suave)}
+.rodape b{display:block;color:var(--creme);font-weight:600;letter-spacing:.02em}
+.rodape .l{display:block;width:6px;height:6px;background:var(--ouro);transform:rotate(45deg);margin:0 auto 12px;opacity:.8}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .main::after{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="av in" style="--i:0"><img src="avatar.jpg" alt="Juliana Oliveira" width="112" height="112"></div>
+  <h1 class="in" style="--i:1">Juliana Oliveira</h1>
+  <div class="fio" aria-hidden="true"><i></i><b></b><i></i></div>
+  <p class="sub in" style="--i:2">Peluquera · Alicante</p>
+  <p class="frase in" style="--i:3">La calidad empieza con la atención.</p>
+
+  <a class="main in" style="--i:4" href="https://wa.me/5512974063847?text=Hola%20Juliana%2C%20vi%20tu%20Instagram%20y%20quiero%20pedir%20cita." rel="noopener">
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.3Z"/></svg></span>
+    <span class="t">Pedir cita por WhatsApp<small>En español o portugués</small></span>
+    <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+
+  <ul class="lista in" style="--i:5">
+    <li><a href="https://julianaoliveira.es/carta/?utm_source=instagram&utm_medium=links" rel="noopener"><span class="t">Precios y servicios<small>La carta completa</small></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li><a href="https://julianaoliveira.es/?utm_source=instagram&utm_medium=links#donde" rel="noopener"><span class="t">Cómo llegar<small>C/ Gral. O’Donnell 20, Alicante</small></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li><a href="https://julianaoliveira.es/?utm_source=instagram&utm_medium=links" rel="noopener"><span class="t">Mi web<small>julianaoliveira.es</small></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+  </ul>
+
+  <div class="rodape in" style="--i:6"><i class="l"></i><b>Peluquera brasileña en Alicante</b>Mechas · Corte · Color · Tratamientos</div>
+</main>
+<script>
+// toque tátil curto no botão principal (Android; iOS ignora). Desligado com reduced-motion.
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&navigator.vibrate)
+  document.querySelector('.main').addEventListener('click',()=>navigator.vibrate(8));
+</script>
+</body>
+</html>
