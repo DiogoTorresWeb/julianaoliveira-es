@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="canonical" href="https://julianaoliveira.es/carta/">
-<meta name="theme-color" content="#F4EEE8">
+<meta name="theme-color" content="#2E1426">
 <meta name="description" content="Carta de servicios y precios de Juliana Oliveira, peluquera en Alicante: mechas e iluminados, corte, tratamientos, peinado y coloración.">
 <meta property="og:title" content="Carta de servicios · Juliana Oliveira">
 <meta property="og:description" content="Precios de mechas, corte, tratamientos, peinado y coloración. Peluquera en Alicante.">
@@ -14,110 +14,151 @@
 <style>
 @font-face{font-family:"Gloock";font-weight:400;font-display:swap;src:url(../fonts/gloock-400.woff2) format("woff2")}
 @font-face{font-family:"Plus Jakarta Sans";font-weight:300 800;font-display:swap;src:url(../fonts/plus-jakarta-sans.woff2) format("woff2")}
-  /* Layout: uma coluna de 560 px, cabeçalho, atalhos fixos, seletor de comprimento, seis categorias na ordem da Juliana, barra fixa de WhatsApp.
-     Duas direções por escolha (sem tema escuro do sistema): A = ticket creme (o cartaz em pé), B = noite ameixa (o site). */
-  :root{
-    --bg:#F4EEE8; --fg:#2E1426; --suave:#6a5463; --fio:#B8925A; --linha:rgba(184,146,90,.85);
-    --chip-b:rgba(46,20,38,.28); --chip-on-bg:#2E1426; --chip-on-fg:#F4EEE8;
-    --cel-bg:rgba(184,146,90,.14); --price:#2E1426;
-    --star-bg:#2E1426; --star-fg:#F4EEE8; --star-fio:#D9B77E; --star-cel:rgba(244,238,232,.09);
-    --cta-bg:#2E1426; --cta-fg:#F4EEE8; --bar:#F4EEE8; --card:transparent; --card-b:transparent;
-    --display:"Gloock",Georgia,serif; --body:"Plus Jakarta Sans",system-ui,sans-serif;
-    --raio-card:0px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:80px;color-scheme:light}
-  body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.35 var(--body);-webkit-font-smoothing:antialiased;
-       padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 112px}
-  .w{max-width:560px;margin:0 auto}
-  .num{font-variant-numeric:tabular-nums;white-space:nowrap}
-  .gl{font-family:var(--display);font-weight:400}
+@font-face{font-family:"Alex Brush";font-display:swap;src:url(../fonts/AlexBrush-Regular.ttf)}
+:root{
+  --ameixa:#2E1426;--noite:#211219;--creme:#EFE6D8;--ouro:#D9B77E;
+  --bg:var(--creme);--fg:var(--ameixa);--suave:#6a5463;--fio:#B8925A;--linha:rgba(184,146,90,.55);
+  --chip-b:rgba(46,20,38,.24);
+  --display:"Gloock",Georgia,serif;--body:"Plus Jakarta Sans",system-ui,sans-serif;--firma:"Alex Brush",cursive;
+  --ease:cubic-bezier(.22,1,.36,1);--t:200ms;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;color-scheme:light;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.45 var(--body);-webkit-font-smoothing:antialiased;
+     padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));
+     padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+a{-webkit-tap-highlight-color:transparent}
+.w{max-width:560px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.gl{font-family:var(--display);font-weight:400}
 
+/* losango = assinatura da marca; fio dourado ladeando */
+.fio{display:flex;align-items:center;justify-content:center;gap:10px}
+.fio i{height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--c,var(--ouro)))}
+.fio i+b+i{background:linear-gradient(90deg,var(--c,var(--ouro)),transparent)}
+.fio b{width:6px;height:6px;background:var(--c,var(--ouro));transform:rotate(45deg)}
 
-  header{position:relative;text-align:center;padding:34px 16px 28px;margin-top:14px}
-  header{border:1px solid var(--fio)}
-  header::after{content:"";position:absolute;inset:4px;border:.5px solid var(--fio);opacity:.55;pointer-events:none}
-  .selo{font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;color:var(--suave)}
-  h1{margin:10px 0 6px;font-size:clamp(2.25rem,10.5vw,3.5rem);line-height:1;text-wrap:balance}
-  .sub{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:300}
+/* cabeçalho: bloco ameixa de ponta a ponta */
+header{margin:0 calc(-1 * max(18px,env(safe-area-inset-left,0px)));padding:calc(40px + env(safe-area-inset-top,0px)) 24px 34px;text-align:center;color:var(--creme);
+  background:radial-gradient(120% 90% at 50% 0%,#4A2340 0%,var(--ameixa) 55%,var(--noite) 100%);position:relative}
+header::after{content:"";position:absolute;left:18px;right:18px;top:calc(14px + env(safe-area-inset-top,0px));bottom:14px;border:.5px solid rgba(217,183,126,.45);pointer-events:none}
+.selo{font-size:11px;letter-spacing:.32em;padding-left:.32em;text-transform:uppercase;font-weight:600;color:var(--ouro)}
+.firma{font:400 clamp(48px,14vw,64px)/1 var(--firma);margin:14px 0 4px;letter-spacing:.005em}
+header .fio{margin:12px 0 14px}
+h1{margin:0;font-size:clamp(1.6rem,7vw,2.1rem);line-height:1.1;color:var(--creme)}
+.lema{margin:10px auto 0;max-width:30ch;font-size:13.5px;line-height:1.5;color:#D8CBBE}
 
-  nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;margin:0 -16px;padding:8px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;background:var(--bg);border-bottom:1px solid var(--linha)}
-  nav a{flex:none;min-height:48px;display:flex;align-items:center;padding:0 16px;border-radius:24px;border:1px solid var(--chip-b);font-size:14px;font-weight:500;color:var(--fg);text-decoration:none}
-  nav a[aria-current=true]{background:var(--chip-on-bg);color:var(--chip-on-fg);border-color:var(--chip-on-bg)}
+/* barra de categorias: cola no topo sem folga; bordas esmaecem quando há mais abas */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;margin:0 calc(-1 * max(18px,env(safe-area-inset-left,0px)));
+  background:rgba(239,230,216,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+nav .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 18px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent)}
+nav .tabs::-webkit-scrollbar{display:none}
+nav .tabs::after{content:"";flex:0 0 12px}
+nav a{flex:none;min-height:48px;display:flex;align-items:center;gap:7px;padding:0 16px;border-radius:24px;border:1px solid transparent;
+  font-size:14px;font-weight:500;color:var(--suave);text-decoration:none;
+  transition:background-color var(--t) var(--ease),color var(--t) var(--ease),border-color var(--t) var(--ease),transform 120ms var(--ease)}
+nav a:active{transform:scale(.97)}
+nav a[aria-current=true]{background:var(--ameixa);color:var(--creme)}
+nav a.es::before{content:"";width:5px;height:5px;background:var(--fio);transform:rotate(45deg)}
+nav a.es[aria-current=true]::before{background:var(--ouro)}
 
-  .len{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
-  .len b{font-size:13px;font-weight:500;margin-right:2px}
-  .len button{min-height:48px;min-width:72px;padding:0 18px;border-radius:24px;border:1px solid var(--chip-b);background:none;color:var(--fg);font:500 14px var(--body);cursor:pointer}
-  .len button[aria-pressed=true]{background:var(--chip-on-bg);color:var(--chip-on-fg);border-color:var(--chip-on-bg)}
+/* seletor de largo */
+.len{margin:24px 0 4px;padding:14px 16px 16px;border:1px solid var(--linha);border-radius:14px}
+.len p{margin:0 0 10px;font-size:13px;color:var(--suave)}
+.len p b{color:var(--fg);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:11px;margin-right:6px}
+.len div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px;border-radius:26px;background:rgba(46,20,38,.06)}
+.len button{min-height:48px;border-radius:22px;border:0;background:none;color:var(--fg);font:500 14px var(--body);cursor:pointer;
+  transition:background-color var(--t) var(--ease),color var(--t) var(--ease),transform 120ms var(--ease)}
+.len button:active{transform:scale(.97)}
+.len button[aria-pressed=true]{background:var(--ameixa);color:var(--creme);box-shadow:0 6px 14px -8px rgba(33,18,25,.6)}
 
-  section{margin-top:32px}
-  h2{margin:0 0 6px;font-size:clamp(1.5rem,6.2vw,2rem);line-height:1.1;text-wrap:balance}
-  h2{padding-bottom:8px;border-bottom:1px solid var(--fio)}
-  h2 small{font:400 13px var(--body);opacity:.75;margin-left:6px}
-  .kick{font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:var(--suave);margin-bottom:4px}
+/* secções */
+section{margin-top:44px}
+.kick{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:var(--suave);margin-bottom:8px}
+.kick::before{content:"";width:5px;height:5px;background:currentColor;transform:rotate(45deg)}
+h2{margin:0 0 6px;font-size:clamp(1.6rem,7vw,2.1rem);line-height:1.08;text-wrap:balance;padding-bottom:12px;border-bottom:1px solid var(--fio)}
+h2 small{display:block;margin-top:4px;font:400 13px/1.4 var(--body);color:var(--suave)}
 
-  .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:baseline;padding:12px 0;border-bottom:1px dotted var(--linha)}
-  .row:last-child{border-bottom:0}
-  .n i{display:block;font-style:normal;font-size:13px;opacity:.75;margin-top:1px}
-  .pr{font-weight:600;font-size:18px;text-align:right;color:var(--price)}
-  .d{display:block;font-size:11px;font-weight:400;letter-spacing:.08em;opacity:.85;line-height:1;color:inherit}
-  .tri{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .tri div{text-align:center;padding:8px 4px 7px;border-radius:8px;background:var(--cel-bg)}
-  .tri span{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.8;font-weight:500}
-  .tri b{font-size:18px;font-weight:600;color:var(--price)}
-  .tri div.off{opacity:.3}
-  .nota{font-size:13px;opacity:.8;padding:4px 0 10px}
+/* linha de preço: nome · pontilhado · preço (o pontilhado cai na última linha do nome) */
+.row{display:flex;align-items:last baseline;gap:0;padding:14px 0;border-bottom:1px solid rgba(184,146,90,.22)}
+.row:last-child{border-bottom:0}
+.n{flex:0 1 auto;min-width:0;font-size:16px;line-height:1.35}
+.n i{display:block;font-style:normal;font-size:13px;color:var(--suave);margin-top:2px}
+.ld{flex:1 1 18px;min-width:18px;margin:0 10px;border-bottom:1.5px dotted var(--fio);opacity:.8;transform:translateY(-.28em)}
+.pr{flex:none;font-weight:600;font-size:17px;text-align:right}
+.lg{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--suave)}
+.d{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--suave)}
+.cons{font-weight:500;font-size:14px;color:var(--suave)}
+.rowT{display:block}
+.rowT .n{margin-bottom:10px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tri div{text-align:center;padding:9px 4px 8px;border-radius:10px;background:rgba(184,146,90,.13)}
+.tri span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);font-weight:600}
+.tri b{display:block;margin-top:2px;font-size:17px;font-weight:600}
+.tri b .d{display:block;margin:0 0 -2px;font-size:10px}
+.nota{font-size:13px;color:var(--suave);padding:6px 0 10px;line-height:1.5}
 
-  section.star{background:var(--star-bg);color:var(--star-fg);padding:22px 18px 12px;border:1px solid var(--star-fio);border-radius:var(--raio-card);position:relative}
-  section.star .kick{color:var(--star-fio)}
-  section.star h2{border-bottom-color:var(--star-fio);font-size:clamp(1.75rem,8vw,2.4rem)}
-  section.star .row{border-bottom-color:rgba(217,183,126,.4)}
-  section.star .pr,section.star .tri b{color:var(--star-fio)}
-  section.star .tri div{background:var(--star-cel)}
-  section.star::after{content:"";position:absolute;inset:4px;border:.5px solid var(--star-fio);opacity:.6;pointer-events:none}
+/* Mechas = especialidade: cartão ameixa com moldura dupla */
+section.star{background:linear-gradient(170deg,#3A1A31,var(--ameixa) 45%,var(--noite));color:var(--creme);padding:26px 20px 14px;border-radius:18px;position:relative;
+  box-shadow:0 24px 40px -28px rgba(33,18,25,.8)}
+section.star::after{content:"";position:absolute;inset:6px;border:.5px solid rgba(217,183,126,.5);border-radius:13px;pointer-events:none}
+section.star .kick{color:var(--ouro)}
+section.star h2{border-bottom-color:rgba(217,183,126,.6);font-size:clamp(1.9rem,8.4vw,2.5rem)}
+section.star h2 small,section.star .n i,section.star .nota,section.star .d,section.star .tri span{color:#CDBFB4}
+section.star .row{border-bottom-color:rgba(217,183,126,.2)}
+section.star .pr,section.star .tri b{color:var(--ouro)}
+section.star .ld{border-color:var(--ouro);opacity:.55}
+section.star .tri div{background:rgba(239,230,216,.07)}
+.tri div,.pr{transition:opacity var(--t) var(--ease)}
 
-  .alis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
-  .alis .row{padding:9px 0}
-  .alis .n{font-size:15px}
-  #alisado{border-top:1px solid var(--fio);padding-top:12px}
-  #alisado h2{border-bottom:0;font-size:1.25rem}
-  .dep{margin-top:24px;text-align:center;font-size:15px}
-  .pf{margin:22px auto 0;text-align:center;font-size:14px;opacity:.85;max-width:34ch}
-  footer{margin-top:28px;text-align:center}
-  footer svg{height:56px;width:auto}
-  footer svg path,footer svg circle{stroke:var(--fio)}
-  footer svg text{fill:var(--fg)}
+.dep{margin-top:36px;padding:16px 0;border-top:1px solid var(--fio);border-bottom:1px solid var(--fio)}
+.pf{margin:28px auto 0;text-align:center;font:400 19px/1.35 var(--display);max-width:22ch;text-wrap:balance}
 
-  .cta{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--bar);border-top:1px solid var(--linha);
-       padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-  .cta a{display:flex;align-items:center;justify-content:center;max-width:560px;margin:0 auto;min-height:52px;border-radius:26px;background:var(--cta-bg);color:var(--cta-fg);font:600 16px var(--body);text-decoration:none}
-  .cta small{display:block;max-width:560px;margin:6px auto 0;text-align:center;font-size:11.5px;color:var(--suave)}
-  :focus-visible{outline:2px solid var(--fio);outline-offset:2px}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+footer{margin-top:40px;text-align:center}
+footer .fio{--c:var(--fio)}
+footer .firma{color:var(--ameixa);font-size:44px;margin:14px 0 6px}
+footer address{font-style:normal;font-size:13.5px;color:var(--suave);letter-spacing:.04em}
+footer .web{display:inline-flex;align-items:center;min-height:48px;padding:0 6px;margin-top:4px;font-size:14px;font-weight:600;color:var(--ameixa);
+  text-decoration:underline;text-decoration-color:var(--fio);text-underline-offset:5px}
+
+/* barra fixa de WhatsApp */
+.cta{position:fixed;left:0;right:0;bottom:0;z-index:7;background:rgba(239,230,216,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--linha);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.cta a{display:flex;align-items:center;justify-content:center;gap:10px;max-width:560px;margin:0 auto;min-height:54px;border-radius:27px;
+  background:linear-gradient(180deg,#3A1A31,var(--ameixa));color:var(--creme);font:600 16px var(--body);text-decoration:none;
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 10px 22px -12px rgba(33,18,25,.7);transition:transform 150ms var(--ease)}
+.cta a:active{transform:scale(.98)}
+.cta svg{width:20px;height:20px;fill:var(--ouro);flex:none}
+.cta small{display:block;margin-top:5px;text-align:center;font-size:11.5px;color:var(--suave)}
+:focus-visible{outline:2px solid var(--ameixa);outline-offset:2px}
+.cta :focus-visible,.cta:focus-visible{outline-color:var(--ouro)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
 
+<header>
+  <div class="selo">Peluquera en Alicante</div>
+  <div class="firma" aria-hidden="true">Juliana Oliveira</div>
+  <div class="fio" aria-hidden="true"><i></i><b></b><i></i></div>
+  <h1 class="gl"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Juliana Oliveira · </span>Carta de servicios</h1>
+  <p class="lema">Precio final según tu pelo. Te lo digo antes de la cita, sin sorpresas.</p>
+</header>
+<nav aria-label="Categorías"><div class="tabs" id="nav"></div></nav>
 <div class="w">
-  <header>
-    <div class="selo">Peluquera en Alicante</div>
-    <h1 class="gl">Juliana Oliveira</h1>
-    <div class="sub">Carta de servicios</div>
-  </header>
-  <nav id="nav" aria-label="Categorías"></nav>
-  <div class="len" role="group" aria-label="Tu pelo"><b>Tu pelo</b></div>
+  <div class="len" role="group" aria-label="Tu pelo"><p><b>Tu pelo</b>Elige el largo para ver tu precio de mechas y color.</p><div id="len"></div></div>
   <main id="m"></main>
-  <p class="pf">Precio final según tu pelo. Te lo digo antes de la cita, sin sorpresas.</p>
-  <p class="pf"><a href="/">julianaoliveira.es</a></p>
-  <footer>
-    <svg viewBox="0 0 120 150" role="img" aria-label="Monograma J">
-      <path d="M12 140V58A48 48 0 0 1 108 58V140Z" fill="none" stroke-width="1.2"/>
-      <circle cx="62" cy="92" r="26" fill="none" stroke-width="2.4"/>
-      <text x="62" y="120" text-anchor="middle" font-family="Gloock,Georgia,serif" font-size="92">J</text>
-    </svg>
+  <footer id="contacto">
+    <div class="fio" aria-hidden="true"><i></i><b></b><i></i></div>
+    <div class="firma" aria-hidden="true">Juliana Oliveira</div>
+    <address>C/ Gral. O'Donnell 20 · Alicante</address>
+    <div><a class="web" href="https://julianaoliveira.es/">julianaoliveira.es</a></div>
   </footer>
 </div>
-<div class="cta"><a id="wa" href="#" target="_blank" rel="noopener" data-evento="contact_click" data-metodo="whatsapp" data-servicio="general" data-lugar="carta">Pedir cita por WhatsApp</a>
+<div class="cta"><a id="wa" href="https://wa.me/5512974063847" target="_blank" rel="noopener" data-evento="contact_click" data-metodo="whatsapp" data-servicio="general" data-lugar="carta">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+  Pedir cita por WhatsApp</a>
 </div>
 
 <script>
@@ -137,32 +178,43 @@
   var ORDEN=["mechas","corte","tratamientos","peinado","color","alisado"];
   var NAV={mechas:"Mechas",corte:"Corte",tratamientos:"Tratamientos",peinado:"Peinado",color:"Coloración",alisado:"Alisado"};
   var LEN=["Corto","Medio","Largo"],sel=null,WA="https://wa.me/5512974063847";
+  var RM=matchMedia("(prefers-reduced-motion: reduce)");
   var $=function(s){return document.querySelector(s)};
-  var pr=function(v){var s=String(v);return s.indexOf("desde")===0?'<span class="d">desde</span>'+s.slice(6)+" €":s+" €"};
-  function tri(v,c){return '<div class="tri">'+c.map(function(x,i){return '<div class="'+(sel!==null&&sel!==i?"off":"")+'"><span>'+x+'</span><b class="num">'+pr(v[i])+'</b></div>'}).join("")+'</div>'}
-  function rowT(n,sub,v,c){var h='<div class="row"><div class="n">'+n+(sub?'<i>'+sub+'</i>':'')+'</div>';
-    return h+(sel!==null?'<div class="pr num">'+pr(v[sel])+'</div>':tri(v,c))+'</div>'}
-  function rowS(n,v){return '<div class="row"><div class="n">'+n+'</div><div class="pr num">'+pr(v)+'</div></div>'}
+  // valor ausente vira «Consultar» em vez de «undefined €»
+  var pr=function(v){if(v==null||v==="")return '<span class="cons">Consultar</span>';var s=String(v);return s.indexOf("desde")===0?'<span class="d">desde</span> '+s.slice(6)+" €":s+" €"};
+  var LD='<span class="ld" aria-hidden="true"></span>';
+  function nm(n,sub){return '<div class="n">'+n+(sub?'<i>'+sub+'</i>':'')+'</div>'}
+  function tri(v,c){return '<div class="tri">'+c.map(function(x,i){return '<div><span>'+x+'</span><b class="num">'+pr(v[i])+'</b></div>'}).join("")+'</div>'}
+  function rowT(n,sub,v,c){return sel!==null?'<div class="row">'+nm(n,sub)+LD+'<div class="pr num">'+pr(v[sel])+'<span class="lg"> · '+LEN[sel].toLowerCase()+'</span></div></div>':'<div class="row rowT">'+nm(n,sub)+tri(v,c)+'</div>'}
+  function rowS(n,v){return '<div class="row">'+nm(n)+LD+'<div class="pr num">'+pr(v)+'</div></div>'}
   function render(){
     var h="";
     ORDEN.forEach(function(k){var o=S[k],b="";
       if(o.cols)b=o.filas.map(function(f){return f.length===3?rowT(f[0],f[1],f[2],o.cols):rowT(f[0],"",f[1],o.cols)}).join("");
-      else b=(k==="alisado"?'<div class="alis">':"")+o.filas.map(function(f){return rowS(f[0],f[1])}).join("")+(k==="alisado"?"</div>":"");
+      else b=o.filas.map(function(f){return rowS(f[0],f[1])}).join("");
       if(o.extra)b+=o.extra.map(function(f){return rowS(f[0],f[1])}).join("");
       h+='<section id="'+k+'"'+(k==="mechas"?' class="star"':'')+'>'+(o.k?'<div class="kick">'+o.k+'</div>':'')+'<h2 class="gl">'+o.t+(o.s?'<small>'+o.s+'</small>':'')+'</h2>'+b+(o.nota?'<div class="nota">'+o.nota+'</div>':'')+'</section>';
     });
-    $("#m").innerHTML=h+'<div class="dep">Depilación: consultar</div>';
-    document.querySelectorAll(".len button").forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.i===sel))});
-    $("#wa").href=WA+"?text="+encodeURIComponent("Hola Juliana, vi tu carta y quiero pedir cita."+(sel===null?"":" Mi pelo es "+LEN[sel].toLowerCase()+"."));
+    $("#m").innerHTML=h+'<div class="row dep"><div class="n">Depilación</div>'+LD+'<div class="pr">'+pr(null)+'</div></div>';
+    document.querySelectorAll("#len button").forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.i===sel))});
+    $("#wa").href=WA+"?text="+encodeURIComponent("Hola Juliana, vi la carta de precios y quiero pedir cita."+(sel===null?"":" Mi pelo es "+LEN[sel].toLowerCase()+"."));
     watch();
   }
+  // aba ativa acompanha a rolagem e fica centrada na barra
+  var cur="";
+  function ativa(id){if(id===cur)return;cur=id;var nav=$("#nav"),on;
+    nav.querySelectorAll("a").forEach(function(a){var s=a.hash==="#"+id;a.setAttribute("aria-current",String(s));if(s)on=a});
+    if(on)nav.scrollTo({left:on.offsetLeft-(nav.clientWidth-on.offsetWidth)/2,behavior:RM.matches?"auto":"smooth"})}
   var io;function watch(){if(io)io.disconnect();
-    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){document.querySelectorAll("nav a").forEach(function(a){a.setAttribute("aria-current",String(a.hash==="#"+e.target.id))})}})},{rootMargin:"-40% 0px -55% 0px"});
+    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ativa(e.target.id)})},{rootMargin:"-25% 0px -74% 0px"});
     ORDEN.forEach(function(k){io.observe($("#"+k))})}
-  $("#nav").innerHTML=ORDEN.map(function(k){return '<a href="#'+k+'">'+NAV[k]+'</a>'}).join("");
+  // no fim da página a última secção nunca chega à faixa do observer
+  addEventListener("scroll",function(){if(scrollY<50)ativa(ORDEN[0]);if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)ativa(ORDEN[ORDEN.length-1])},{passive:true});
+  $("#nav").innerHTML=ORDEN.map(function(k){return '<a href="#'+k+'"'+(k==="mechas"?' class="es"':'')+'>'+NAV[k]+'</a>'}).join("");
+  $("#nav").addEventListener("click",function(e){var a=e.target.closest("a");if(a)ativa(a.hash.slice(1))});
   LEN.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.textContent=c;b.dataset.i=i;b.setAttribute("aria-pressed","false");
-    b.onclick=function(){sel=(sel===i)?null:i;render()};$(".len").appendChild(b)});
-  render();
+    b.onclick=function(){sel=(sel===i)?null:i;render()};$("#len").appendChild(b)});
+  render();ativa("mechas");
 </script>
 </body>
 </html>
